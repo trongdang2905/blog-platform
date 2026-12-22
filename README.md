@@ -2,6 +2,7 @@
 
 Community blogging platform with topics, comments, likes and a moderation workflow. Built as a team project with Spring Boot.
 
+[![CI](https://github.com/trongdang2905/blog-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/trongdang2905/blog-platform/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen)
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-red)
@@ -33,6 +34,7 @@ Community blogging platform with topics, comments, likes and a moderation workfl
 | Database | Microsoft SQL Server |
 | Storage | ImageKit |
 | Frontend | Thymeleaf |
+| Testing | JUnit 5, Mockito, H2 |
 
 ## Architecture
 
@@ -71,6 +73,20 @@ com.group2.blogplatform
    ./mvnw spring-boot:run
    ```
    Open http://localhost:8080. Tables are created automatically on first start.
+
+## Testing
+
+```bash
+./mvnw test
+```
+
+Tests use an in-memory H2 database, so no SQL Server is needed. They cover:
+
+- `LikeServiceImplTest`: liking, unliking, duplicate and concurrent likes, hidden posts
+- `ReportServiceImplTest`: report validation and one report per user per post or comment
+- `ModerationServiceImplTest`: resolving a report hides the post, rejecting keeps it, pinning
+
+CI runs the same tests on every push and pull request.
 
 ## Team
 
